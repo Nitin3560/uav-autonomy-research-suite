@@ -1,87 +1,135 @@
 # UAV Autonomy Research Suite
 
-Clean public release of local research code for UAV swarm control, fault recovery, and low altitude wireless network coordination.
+A UAV swarm simulation and validation system where multiple drones 
+keep formation and track trajectories while the system injects faults 
+like wind disturbance, sensor corruption, and communication degradation 
+to test how well the swarm recovers under bad conditions.
 
-This repository combines three connected case studies into one organized codebase. Each case study keeps its **development code and curated results together** so the work is easy to review, reproduce, and discuss.
+Built as part of my MS thesis at UT Arlington on cross-layer supervisory 
+control for low-altitude UAV swarm networks.
 
-## Case Studies
+---
 
-### 1. Failure Aware Quadrotor Formation Control
+## Why I built it this way
 
-Path: [`Case Studies/Case Study 1 Flight Control`](<Case Studies/Case Study 1 Flight Control>)
+I used PyBullet because I wanted something lightweight, reproducible, 
+and easy to experiment with quickly for multi-UAV simulations without 
+needing a full heavy robotics stack. Gym-PyBullet-Drones already had a 
+solid UAV base to build on.
 
-PyBullet and Gym PyBullet Drones simulation for multi UAV formation tracking under degraded conditions.
+For the controller, I intentionally kept PID as the low-level 
+stabilizing controller instead of replacing it. PID works really well 
+inside its normal operating range. The actual problem starts when faults 
+push the system outside that range. So instead of replacing PID with 
+something fully learned or black-box, I added a supervisory layer on top 
+that tries to figure out what kind of fault is happening and applies 
+bounded corrections while still letting PID handle stabilization 
+underneath.
 
-Highlights:
-- Crazyflie style quadrotor swarm simulation.
-- PID/DSLPID baseline controller.
-- Fault injection for wind, sensor corruption, communication degradation, dropout, and offline agents.
-- Failure aware supervisory logic for bounded recovery behavior.
-- ROS 2 bridge for odometry, swarm pose, diagnostics, and RPM command topics.
+---
 
-### 2. Adaptive UAV Relay Coordination
+## The hardest part
 
-Path: [`Case Studies/Case Study 2 Relay Coordination`](<Case Studies/Case Study 2 Relay Coordination>)
+Getting the supervisory layer to help without destabilizing the 
+controller itself. Early on, if the supervisor reacted too aggressively, 
+it would fight the PID loop and actually make tracking worse. A lot of 
+the work became figuring out how to add recovery logic gradually using 
+persistence checks, bounded updates, and fault confidence instead of 
+reacting instantly to every noisy signal or packet drop.
 
-UAV relay and task communication simulator for low altitude wireless network experiments.
+---
 
-Highlights:
-- Multi agent UAV task and relay environment.
-- Static, greedy, fixed relay, and learning oriented coordination baselines.
-- Metrics for task completion, throughput, latency, packet delivery, Age of Information, and energy.
-- QoS, fault stress, and scalability evaluation scripts.
+## What I'm most proud of
 
-### 3. Lightweight Fault Study Simulator
+Honestly the evaluation and fault injection side. The controller logic 
+is important, but building a setup where I can repeatedly inject faults, 
+run multi-seed experiments, log telemetry, compare controllers, and 
+actually measure recovery behavior — that made this feel like a real 
+validation system instead of just a simulation demo.
 
-Path: [`Case Studies/Case Study 3 Fault Study`](<Case Studies/Case Study 3 Fault Study>)
+30 randomized seeds. Controlled fault windows. Per-seed CSV outputs. 
+Ablation support. That's the part that made the results credible.
 
-Lightweight simulator for fast paper style sweeps, ablations, and robustness summaries.
+---
 
-Highlights:
-- Fast scenario runner for wind, sensor, communication, and nominal cases.
-- Fault diagnosis and recovery modules.
-- Aggregate summaries, concise result tables, and final comparison figures.
+## Key results
 
-## Results
+| Metric | PID Baseline | Failure-Aware | Improvement |
+|--------|-------------|---------------|-------------|
+| Wind-fault tracking error | baseline | — | 61.5% lower |
+| Wind-fault RMSE | baseline | — | 49.8% lower |
+| Recovery time under comm faults | 11.4s | 5.3s | 53.8% faster |
+| Throughput (relay coordination) | ~800 bps | ~1300 bps | +62.5% |
+| Delivery reliability | 76.3% | 92.4% | +16 pp |
+| Packet loss | 23.7% | 7.6% | -68% |
 
-Curated results are stored inside each case study:
+---
 
-```text
-Case Studies/<case study>/results/
+## Start here
+
+If you want to see the difference between the baseline and the 
+supervisory controller, run a communication degradation or wind 
+disturbance fault injection scenario during formation tracking. That's 
+where it becomes obvious — you can actually see the swarm drift, 
+recover, or destabilize depending on the fault and controller setup.
+
+```bash
+git clone https://github.com/Nitin3560/uav-autonomy-research-suite
+cd uav-autonomy-research-suite
+pip install -r requirements.txt
+
+cd "Case Studies/Case Study 1 Flight Control/code"
+python main.py --scenario wind --seeds 5
 ```
 
-For a guided index, see [`Docs/RESULTS_INDEX.md`](Docs/RESULTS_INDEX.md).
+---
 
-## Development History
+## What's in here
 
-This is a cleaned public release of research code developed locally across multiple experiment phases. The public GitHub history starts from the cleanup and release point.
+Three connected case studies, each with code and results together:
 
-See [`Docs/DEVELOPMENT_HISTORY.md`](Docs/DEVELOPMENT_HISTORY.md).
+**Case Study 1 — Fault-Aware Formation Control**
+PyBullet simulation with Crazyflie 2.x dynamics, DSLPIDControl, 
+failure-aware supervisory layer, fault injection across wind, sensor, 
+and communication conditions, and a ROS2 bridge for live telemetry.
 
-## Repository Layout
+**Case Study 2 — Adaptive UAV Relay Coordination**
+Multi-agent UAV task and relay environment. Trained and evaluated 
+CTDE-MAPPO coordination policies using RLlib for 6-UAV task allocation 
+under degraded communication conditions.
 
-```text
-Case Studies/
-  Case Study 1 Flight Control/
-    code/
-    results/
-    ROS 2 Bridge/
+**Case Study 3 — Lightweight Fault Study**
+Fast scenario runner for ablations, robustness sweeps, and 
+paper-ready result generation without running the full PyBullet stack.
 
-  Case Study 2 Relay Coordination/
-    code/
-    results/
+---
 
-  Case Study 3 Fault Study/
-    code/
-    results/
+## ROS2 and Docker
 
-Docs/
-  DEVELOPMENT_HISTORY.md
-  RESULTS_INDEX.md
+The simulator wraps into a ROS2 rclpy bridge node publishing swarm 
+pose, odometry, actuator commands, and fault-state streams as live 
+topics. The whole stack is containerized with Docker and ROS2 Jazzy 
+for reproducible multi-machine experiments.
 
-sync to github.sh
+```bash
+docker compose up --build
+ros2 launch failure_aware_swarm_ros2 swarm_bridge.launch.py
 ```
 
-## Notes
+---
 
-The original working directory contained virtual environments, debug runs, temporary sweeps, raw outputs, thesis build artifacts, nested Git folders, and local drafting files. This repository keeps the code, configs, selected result summaries, figures, and reproducibility docs needed for review.
+## Fault injection
+
+Wind disturbance, sensor corruption, communication degradation, 
+communication dropout, and full agent offline — all with time-windowed 
+injection and per-agent failure masks so experiments are controlled 
+and repeatable.
+
+---
+
+## About
+
+MS thesis research at UT Arlington, supervised by Dr. Md Salik Parwez.
+Related paper submitted to IEEE Network Magazine, 2026.
+
+nxr3560@mavs.uta.edu · nitinsinghrathore.us
