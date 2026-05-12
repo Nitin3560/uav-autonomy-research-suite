@@ -52,19 +52,6 @@ Ablation support. That's the part that made the results credible.
 
 ---
 
-## Key results
-
-| Metric | PID Baseline | Failure-Aware | Improvement |
-|--------|-------------|---------------|-------------|
-| Wind-fault tracking error | baseline | — | 61.5% lower |
-| Wind-fault RMSE | baseline | — | 49.8% lower |
-| Recovery time under comm faults | 11.4s | 5.3s | 53.8% faster |
-| Throughput (relay coordination) | ~800 bps | ~1300 bps | +62.5% |
-| Delivery reliability | 76.3% | 92.4% | +16 pp |
-| Packet loss | 23.7% | 7.6% | -68% |
-
----
-
 ## Start here
 
 If you want to see the difference between the baseline and the 
@@ -73,14 +60,12 @@ disturbance fault injection scenario during formation tracking. That's
 where it becomes obvious — you can actually see the swarm drift, 
 recover, or destabilize depending on the fault and controller setup.
 
-```bash
 git clone https://github.com/Nitin3560/uav-autonomy-research-suite
 cd uav-autonomy-research-suite
 pip install -r requirements.txt
 
 cd "Case Studies/Case Study 1 Flight Control/code"
 python main.py --scenario wind --seeds 5
-```
 
 ---
 
@@ -88,17 +73,17 @@ python main.py --scenario wind --seeds 5
 
 Three connected case studies, each with code and results together:
 
-**Case Study 1 — Fault-Aware Formation Control**
+Case Study 1 — Fault-Aware Formation Control
 PyBullet simulation with Crazyflie 2.x dynamics, DSLPIDControl, 
 failure-aware supervisory layer, fault injection across wind, sensor, 
 and communication conditions, and a ROS2 bridge for live telemetry.
 
-**Case Study 2 — Adaptive UAV Relay Coordination**
+Case Study 2 — Adaptive UAV Relay Coordination
 Multi-agent UAV task and relay environment. Trained and evaluated 
 CTDE-MAPPO coordination policies using RLlib for 6-UAV task allocation 
 under degraded communication conditions.
 
-**Case Study 3 — Lightweight Fault Study**
+Case Study 3 — Lightweight Fault Study
 Fast scenario runner for ablations, robustness sweeps, and 
 paper-ready result generation without running the full PyBullet stack.
 
@@ -111,10 +96,8 @@ pose, odometry, actuator commands, and fault-state streams as live
 topics. The whole stack is containerized with Docker and ROS2 Jazzy 
 for reproducible multi-machine experiments.
 
-```bash
 docker compose up --build
 ros2 launch failure_aware_swarm_ros2 swarm_bridge.launch.py
-```
 
 ---
 
