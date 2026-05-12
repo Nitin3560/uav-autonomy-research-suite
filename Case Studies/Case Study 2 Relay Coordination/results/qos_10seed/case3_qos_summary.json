@@ -1,0 +1,54 @@
+{
+  "static": {
+    "mean_latency_ms": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "p95_latency_ms": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "mean_throughput_bps": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "throughput_std_over_time": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "delivery_rate_pct": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "packet_loss_pct": {
+      "mean": 100.0,
+      "std": 0.0
+    }
+  },
+  "mappo_full": {
+    "mean_latency_ms": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "p95_latency_ms": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "mean_throughput_bps": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "throughput_std_over_time": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "delivery_rate_pct": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "packet_loss_pct": {
+      "mean": 100.0,
+      "std": 0.0
+    }
+  }
+}

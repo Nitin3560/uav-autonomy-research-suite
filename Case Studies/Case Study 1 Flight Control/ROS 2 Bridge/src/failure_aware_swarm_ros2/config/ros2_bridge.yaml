@@ -1,0 +1,11 @@
+pybullet_sim_node:
+  ros__parameters:
+    # Path is resolved relative to repo_root when not absolute.
+    config: configs/scenario_failure_aware_pybullet.yaml
+    repo_root: ""
+    seed: 1
+    use_internal_pid: true
+    command_timeout_s: 0.25
+    publish_rate_hz: 48.0
+    frame_id: world
+    child_frame_prefix: drone_

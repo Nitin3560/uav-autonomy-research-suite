@@ -1,0 +1,120 @@
+sim:
+  drone_model: "cf2x"
+  physics: "pyb"
+  gui: false
+  freq_hz: 240
+  ctrl_hz: 48
+  duration_s: 40.0
+  num_drones: 4
+  seed: 1
+  debug_obs: false
+  rpm_min: 0
+  rpm_max: 18000
+  comm_range_m: 8.0
+  init_at_reference: true
+
+trajectory:
+  type: "circle"
+  radius_m: 3.0
+  period_s: 30.0
+  altitude_m: 2.0
+  center_xy: [0.0, 0.0]
+
+formation:
+  type: "square"
+  spacing_m: 1.5
+
+disturbance:
+  wind:
+    mode: "phased"
+    phases:
+      - t0_s: 0.0
+        t1_s: 20.0
+        constant_force_n: [0.0, 0.0, 0.0]
+        gust_force_n_max: 0.0
+        gust_interval_s: [1.0, 1.0]
+        gust_duration_s: [0.0, 0.0]
+      - t0_s: 20.0
+        t1_s: 30.0
+        constant_force_n: [0.18, 0.03, 0.0]
+        gust_force_n_max: 0.32
+        gust_interval_s: [0.5, 1.0]
+        gust_duration_s: [0.5, 1.0]
+      - t0_s: 30.0
+        t1_s: 40.0
+        constant_force_n: [0.0, 0.0, 0.0]
+        gust_force_n_max: 0.0
+        gust_interval_s: [1.0, 1.0]
+        gust_duration_s: [0.0, 0.0]
+  gps_drift:
+    enabled: true
+    random_walk_std_m_per_s: 0.001
+    noise_std_m: 0.02
+
+diagnosis:
+  sensor_residual_threshold_m: 0.35
+  wind_residual_threshold_m: 7.91
+  comm_quality_threshold: 0.92
+  persistence_steps: 3
+  release_steps: 8
+
+failure_aware:
+  wind_speed_scale: 1.00
+  wind_formation_scale: 1.00
+  wind_consensus_scale: 1.00
+  wind_bias_gain: 2.50
+  wind_ref_shift_limit_m: 4.00
+  wind_accel_feedforward_gain_s: 0.00
+  wind_accel_feedforward_limit_mps: 0.00
+  wind_accel_ref_shift_gain_s2: 0.15
+  wind_accel_ref_shift_limit_m: 2.00
+  wind_dob_enabled: false
+  wind_dob_alpha: 0.15
+  wind_dob_leak: 0.98
+  wind_dob_deadband_mps2: 0.00
+  wind_dob_limit_mps2: 12.00
+  wind_formation_restore_gain: 0.00
+  wind_formation_restore_limit_m: 0.00
+  sensor_smoothing_alpha: 0.35
+  comm_formation_scale: 0.78
+  comm_speed_scale: 0.95
+  comm_connectivity_bias_m: 0.20
+  recovery_blend_rate: 0.08
+
+controllers:
+  sensing:
+    openloop: "gps"
+    pid: "gps"
+    agentic: "gps"
+    failure_aware: "gps"
+
+  openloop:
+    openloop_delay_s: 0.25
+
+  pid:
+    kp: 1.2
+    kd: 0.55
+    ki: 0.08
+    v_max: 8.0
+    use_inner_position_target: true
+    int_gate_on_err_m: 2.0
+    int_gate_off_err_m: 3.0
+    int_gate_on_vel_mps: 4.0
+    int_gate_off_vel_mps: 5.0
+    int_leak: 0.995
+    int_clamp: 1.5
+    d_mode: "vel"
+    d_tau_s: 0.05
+    int_sat_hold: false
+    int_sat_leak: 1.0
+
+faults:
+  enabled: false
+  events: []
+
+network:
+  traffic_pairs:
+    - [0, 1, 1.0]
+    - [1, 3, 1.0]
+    - [0, 2, 1.0]
+    - [2, 3, 1.0]

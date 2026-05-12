@@ -1,0 +1,3 @@
+Method,Latency Mean±Std (ms),Throughput Mean±Std (bps),Throughput Std-over-time Mean±Std,Delivery Mean±Std (%),Packet Loss Mean±Std (%)
+static,0.00 ± 0.00,0.00 ± 0.00,0.00 ± 0.00,0.00 ± 0.00,100.00 ± 0.00
+mappo_full,0.00 ± 0.00,0.00 ± 0.00,0.00 ± 0.00,0.00 ± 0.00,100.00 ± 0.00

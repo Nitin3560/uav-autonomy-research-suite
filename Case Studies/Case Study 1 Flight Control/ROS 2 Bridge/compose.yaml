@@ -1,0 +1,17 @@
+services:
+  ros2:
+    build:
+      context: ..
+      dockerfile: ros2_ws/Dockerfile
+    working_dir: /workspace/failure/ros2_ws
+    volumes:
+      - ..:/workspace/failure
+    environment:
+      PYTHONPATH: /workspace/failure
+    stdin_open: true
+    tty: true
+    command: >
+      bash -lc "source /opt/ros/jazzy/setup.bash &&
+      colcon build --symlink-install &&
+      source install/setup.bash &&
+      ros2 launch failure_aware_swarm_ros2 sim_failure_aware.launch.py"

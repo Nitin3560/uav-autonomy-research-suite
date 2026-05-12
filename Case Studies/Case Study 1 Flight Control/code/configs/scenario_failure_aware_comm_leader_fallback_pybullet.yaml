@@ -1,0 +1,141 @@
+sim:
+  drone_model: "cf2x"
+  physics: "pyb"
+  gui: false
+  freq_hz: 240
+  ctrl_hz: 48
+  duration_s: 40.0
+  num_drones: 4
+  seed: 1
+  debug_obs: false
+  rpm_min: 0
+  rpm_max: 18000
+  comm_range_m: 8.0
+  init_at_reference: true
+
+trajectory:
+  type: "circle"
+  radius_m: 3.0
+  period_s: 90.0
+  altitude_m: 2.0
+  center_xy: [0.0, 0.0]
+
+formation:
+  type: "square"
+  spacing_m: 1.5
+
+disturbance:
+  wind:
+    mode: "phased"
+    phases:
+      - t0_s: 0.0
+        t1_s: 40.0
+        constant_force_n: [0.0, 0.0, 0.0]
+        gust_force_n_max: 0.0
+        gust_interval_s: [1.0, 1.0]
+        gust_duration_s: [0.0, 0.0]
+  gps_drift:
+    enabled: true
+    random_walk_std_m_per_s: 0.001
+    noise_std_m: 0.02
+
+diagnosis:
+  sensor_residual_threshold_m: 0.35
+  wind_residual_threshold_m: 7.91
+  wind_priority_ratio: 3.0
+  comm_quality_threshold: 0.92
+  persistence_steps: 3
+  release_steps: 8
+
+failure_aware:
+  wind_speed_scale: 0.72
+  wind_bias_gain: 0.85
+  wind_ref_shift_limit_m: 0.20
+  sensor_smoothing_alpha: 0.35
+  comm_formation_scale: 1.00
+  comm_speed_scale: 1.00
+  comm_consensus_scale: 1.00
+  comm_connectivity_bias_m: 0.00
+  recovery_blend_rate: 0.08
+
+communication_model:
+  enabled: true
+  consensus_fault_only: true
+  consensus_gain: 0.55
+  correction_limit_m: 0.85
+  velocity_gain: 0.00
+  velocity_limit_mps: 0.00
+  stale_time_s: 20.0
+  packet_success_scale: 1.00
+  reference_delay_s: 0.00
+  failure_aware_delay_compensation: 1.00
+  relative_reference_enabled: true
+  relative_reference_fault_only: true
+  relative_leader_id: 0
+  # Under communication confidence, use predicted leader/neighbor state
+  # rather than falling back to stale relative messages.
+  failure_aware_relative_fallback: 1.00
+  age_weighted_consensus: true
+  consensus_age_tau_s: 20.00
+  failure_aware_consensus_age_tau_s: 20.00
+  consensus_min_weight: 0.02
+  predictive_consensus: true
+  # 6.0 s reference delay under comm_range_scale=0.18 gives
+  # 6.0 * (1 - 0.18) = 4.92 s of induced delay.
+  prediction_horizon_limit_s: 4.92
+  failure_aware_reference_prediction_gain: 0.00
+  lawn_link_preserving: true
+  lawn_target_range_margin: 0.85
+  lawn_link_gain: 0.80
+  lawn_link_correction_limit_m: 1.00
+  command_hold_enabled: true
+  command_drop_prob_max: 0.00
+  failure_aware_command_drop_compensation: 0.00
+  control_hold_enabled: false
+  control_drop_prob_max: 0.00
+  control_drop_mode: "zero"
+  failure_aware_control_drop_compensation: 0.95
+
+controllers:
+  sensing:
+    openloop: "truth"
+    pid: "truth"
+    agentic: "gps"
+    failure_aware: "truth"
+
+  openloop:
+    openloop_delay_s: 0.25
+
+  pid:
+    outer_loop_enabled: false
+    use_target_velocity: false
+    kp: 1.2
+    kd: 0.55
+    ki: 0.08
+    v_max: 8.0
+    use_inner_position_target: true
+    int_gate_on_err_m: 2.0
+    int_gate_off_err_m: 3.0
+    int_gate_on_vel_mps: 4.0
+    int_gate_off_vel_mps: 5.0
+    int_leak: 0.995
+    int_clamp: 1.5
+    d_mode: "vel"
+    d_tau_s: 0.05
+    int_sat_hold: false
+    int_sat_leak: 1.0
+
+faults:
+  enabled: true
+  events:
+    - type: "comm_degrade"
+      t0_s: 20.0
+      t1_s: 30.0
+      comm_range_scale: 0.18
+
+network:
+  traffic_pairs:
+    - [0, 1, 1.0]
+    - [1, 3, 1.0]
+    - [0, 2, 1.0]
+    - [2, 3, 1.0]

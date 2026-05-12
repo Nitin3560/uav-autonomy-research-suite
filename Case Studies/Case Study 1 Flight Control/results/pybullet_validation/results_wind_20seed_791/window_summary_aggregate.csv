@@ -1,0 +1,4 @@
+scenario,controller,controller_label,window,mean_tracking_error_m,tracking_rmse_m,formation_error_rel,connectivity_rate,supervisor_active_rate,sat_frac
+wind,failure_aware,Failure-aware supervisor,fault,10.420453961285144,11.122163417883318,6.318087058356771,0.7182552083333333,0.9939583333333333,0.3594545614140957
+wind,failure_aware,Failure-aware supervisor,post,18.33286968168391,18.385835821678622,10.220193600537328,0.6230208333333334,0.8998958333333335,0.013631782512150187
+wind,failure_aware,Failure-aware supervisor,pre,5.922385231532379,5.936648687519661,0.7218622960897622,1.0,0.0,0.0

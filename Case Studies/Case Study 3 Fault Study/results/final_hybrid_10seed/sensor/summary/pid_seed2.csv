@@ -1,0 +1,2 @@
+scenario,controller,controller_label,ablation,seed,pre_fault_error_m,fault_error_m,post_fault_error_m,degradation_pct,post_degradation_pct,peak_error_spike_m,recovery_time_s,settling_time_s,rmse_m,max_formation_deformation_m,spacing_violation_count,time_above_safety_s,control_effort_total,mean_connectivity,mean_comm_health,stable_run
+sensor,pid,pid,full,2,0.2770481173886167,0.9844049272207479,0.32915569793880894,255.31911802884352,18.808133778834065,1.5376657029373078,12.854166666666664,1.1041666666666679,0.5760149900147981,2.57595121155674,42,0.0,159.6131124415947,1.0,1.0,1

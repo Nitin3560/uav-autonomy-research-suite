@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+
+# macOS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# ROS 2 generated workspace files
+Case Studies/Case Study 1 Flight Control/ROS 2 Bridge/build/
+Case Studies/Case Study 1 Flight Control/ROS 2 Bridge/install/
+Case Studies/Case Study 1 Flight Control/ROS 2 Bridge/log/
+
+# Large or reproducible experiment outputs
+outputs/
+csv/
+/faults/
+tmp/
+debug/
+*_debug*/
+tmp_*/
+
+# Thesis / local drafting artifacts
+*.aux
+*.bbl
+*.blg
+*.lof
+*.log
+*.lot
+*.out
+*.toc
+
+# Keep curated result summaries and figures under results.
+!results/
