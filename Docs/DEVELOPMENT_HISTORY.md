@@ -1,39 +1,27 @@
-# Development History
+## Development History
 
-This repository is a cleaned public release of local UAV autonomy research code. The work was developed across multiple phases before being organized into this GitHub ready structure.
+The work was developed across multiple phases before being organized into this GitHub ready structure. It went through six distinct phases:
 
-## Phase 1: Multi UAV Tracking and Baseline Control
+Phase 1 — got multi-UAV trajectory tracking working with configurable 
+scenarios for nominal flight, disturbance levels, and formation behavior.
 
-- Built Python simulation code for multi UAV trajectory tracking.
-- Added configurable scenarios for nominal flight, disturbance levels, precision tracking, and formation behavior.
-- Implemented PID style tracking controllers and baseline evaluation scripts.
+Phase 2 — added fault injection and the supervisory recovery layer. 
+Wind disturbance, sensor corruption, communication degradation, dropout, 
+offline agents. Built the bounded recovery logic, sensor filtering, and 
+communication-aware consensus support.
 
-## Phase 2: Fault Injection and Supervisory Recovery
+Phase 3 — integrated everything with PyBullet and Gym-PyBullet-Drones 
+for physics-based Crazyflie-style experiments. Added multi-seed 
+validation and windowed summaries for pre-fault, fault, and post-fault 
+intervals.
 
-- Added wind disturbance, sensor corruption, communication degradation, dropout, and offline agent fault models.
-- Built failure aware supervisory logic above the low level controller.
-- Added recovery behaviors including bounded reference adaptation, sensor filtering and repair, and communication aware consensus support.
+Phase 4 — built the UAV relay and low-altitude wireless network 
+coordination environment. Static, greedy, fixed relay, and learning-
+oriented baselines. Full QoS evaluation stack.
 
-## Phase 3: PyBullet Validation
+Phase 5 — built a faster simulation path for paper-style sweeps and 
+ablations without running the full PyBullet stack every time.
 
-- Integrated the control stack with PyBullet and Gym PyBullet Drones.
-- Ran physics based Crazyflie style quadrotor experiments.
-- Added multi seed validation and windowed summaries for pre fault, fault, and post fault intervals.
-
-## Phase 4: UAV Relay and Low Altitude Network Coordination
-
-- Built a UAV task and communication environment for relay coordination and low altitude wireless network experiments.
-- Added static, greedy, fixed relay, and learning oriented baselines.
-- Evaluated throughput, latency, delivery rate, packet loss, Age of Information, task completion, and energy.
-
-## Phase 5: Lightweight Experiment and Ablation Pipeline
-
-- Built a faster simulation path for paper style sweeps and ablations.
-- Grouped final summaries and figures for wind, sensor, communication, nominal, and ablation studies.
-
-## Phase 6: Public Release Cleanup
-
-- Combined the case studies into one organized repository.
-- Grouped code and curated results together.
-- Added a ROS 2 bridge and Docker based ROS 2 setup for the PyBullet swarm simulator.
-- Removed local only artifacts, debug outputs, temporary sweeps, and generated build files.
+Phase 6 — cleaned everything up for public release. Combined the case 
+studies, added the ROS2 bridge and Docker setup, removed local artifacts 
+and debug outputs.
